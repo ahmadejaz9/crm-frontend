@@ -1,0 +1,11 @@
+[build]
+  # Netlify sets CI=true, which makes Create React App treat every lint
+  # warning as a fatal error. CI=false keeps warnings as warnings.
+  command = "CI=false npm run build"
+  publish = "build"
+
+# Single-page app: send all routes to index.html so React Router can handle them.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
