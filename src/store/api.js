@@ -5,7 +5,7 @@ import {store} from "./index"; // Import the Redux store
 
 // Create an Axios instance
 const api = axios.create({
-  baseURL: `http://localhost:3005/api`,
+  baseURL: `https://crm-backend-iota-umber.vercel.app/api`,
 });
 
 // Request interceptor to add auth token
