@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const base_url = `${process.env.REACT_APP_BASE_URL}`;
+const base_url = `${process.env.BASE_URL}`;
 function objectToQueryParams(obj) {
   return Object.keys(obj)
     .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(obj[key]))

@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const base_url = `${process.env.REACT_APP_BASE_URL}`;
+const base_url = `${process.env.BASE_URL}`;
 
 // Fetch all sales
 export const fetchAllSales = createAsyncThunk(

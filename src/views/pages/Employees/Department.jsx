@@ -36,7 +36,7 @@ const Department = () => {
   };
 
   const { apiData, isLoading, isError } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/departments`,
+    `${process.env.BASE_URL}/api/departments`,
     options,
     refreshData
   );
@@ -129,7 +129,7 @@ const Department = () => {
   ];
 
   const { postData } = UsePostData(
-    `${process.env.REACT_APP_BASE_URL}/api/departments`
+    `${process.env.BASE_URL}/api/departments`
   );
 
   const handleAddDepartment = async (departmentData) => {

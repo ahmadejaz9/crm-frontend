@@ -53,7 +53,7 @@ const TableAvatar = () => {
   ).toISOString();
 
   const { apiData, isLoading, isError } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/attendance/?startDate=${startDate}&endDate=${endDate}`,
+    `${process.env.BASE_URL}/api/attendance/?startDate=${startDate}&endDate=${endDate}`,
     options
   );
 

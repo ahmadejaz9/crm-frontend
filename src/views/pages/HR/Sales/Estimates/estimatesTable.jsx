@@ -45,11 +45,11 @@ const EstimatesTable = ({ filter }) => {
   // }, [dispatch]);
 
   const { postData: followUp } = UsePostData(
-    `${process.env.REACT_APP_BASE_URL}/api/sales/followUp`
+    `${process.env.BASE_URL}/api/sales/followUp`
   );
 
   const { putData: updateFollowUp } = UsePutData(
-    `${process.env.REACT_APP_BASE_URL}/api/sales/followUp`,
+    `${process.env.BASE_URL}/api/sales/followUp`,
     "PUT"
   );
 
@@ -252,7 +252,7 @@ const EstimatesTable = ({ filter }) => {
   };
 
   const { apiData: qualityfields } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/fields/QualityControl`,
+    `${process.env.BASE_URL}/api/fields/QualityControl`,
     options
   );
 

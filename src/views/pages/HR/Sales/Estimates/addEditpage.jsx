@@ -55,7 +55,7 @@ const AddEditPage = () => {
     billingTeamComments: "",
   });
 
-  const base_url = `${process.env.REACT_APP_BASE_URL}`;
+  const base_url = `${process.env.BASE_URL}`;
   const role = useSelector((state) => state?.auth?.userRole);
   const [isBillingSame, setIsBillingSame] = useState(false);
   const [options, setOptions] = useState({});

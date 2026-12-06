@@ -4,7 +4,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const apiUrl = `${process.env.REACT_APP_BASE_URL}/api`; // Adjust the base URL as needed
+const apiUrl = `${process.env.BASE_URL}/api`; // Adjust the base URL as needed
 const token =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY2NmNjMDgyOGE2MTk0MGI5MTQ5NjIwZiIsImlhdCI6MTcyNTA1NTQ3MH0.KoIhDXmWN_fkfA8P6KbAkitVoqCGC6b3AxreetMa-PY";
 

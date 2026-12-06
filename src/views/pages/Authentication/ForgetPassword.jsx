@@ -16,7 +16,7 @@ const ForgotPassword = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.REACT_APP_BASE_URL}/api/users/password`,
+        `${process.env.BASE_URL}/api/users/password`,
         { email }
       );
       toast.success("Password reset email sent successfully.", {

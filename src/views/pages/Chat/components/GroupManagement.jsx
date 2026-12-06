@@ -4,7 +4,7 @@ import { BsPersonCircle } from 'react-icons/bs';
 import { UserAddOutlined, UserDeleteOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import '../styles/GroupManagement.css';
 
-const BASE_URL = process.env.REACT_APP_BASE_URL;
+const BASE_URL = process.env.BASE_URL;
 
 const GroupManagement = ({ chat, user, userToken, onChatUpdate }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);

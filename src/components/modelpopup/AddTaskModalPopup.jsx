@@ -45,7 +45,7 @@ const AddTaskModalPopup = ({
     try {
       setIsLoading(true);
       // Step 1: Fetch all departments
-      const departmentsEndpoint = `${process.env.REACT_APP_BASE_URL}/api/departments`;
+      const departmentsEndpoint = `${process.env.BASE_URL}/api/departments`;
       
       const departmentsResponse = await axios.get(departmentsEndpoint, {
         headers: {
@@ -68,7 +68,7 @@ const AddTaskModalPopup = ({
           
           // Step 2: Fetch users from the development department
           try {
-            const usersEndpoint = `${process.env.REACT_APP_BASE_URL}/api/users?fields=_id lastName firstName employeeId department -attendance -performanceReviews&department=${departmentId}`;
+            const usersEndpoint = `${process.env.BASE_URL}/api/users?fields=_id lastName firstName employeeId department -attendance -performanceReviews&department=${departmentId}`;
             
             const usersResponse = await axios.get(usersEndpoint, {
               headers: {

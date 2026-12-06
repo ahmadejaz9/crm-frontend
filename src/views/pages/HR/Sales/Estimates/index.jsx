@@ -40,7 +40,7 @@ const Estimates = () => {
   };
 
   const { apiData, error } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/fields`,
+    `${process.env.BASE_URL}/api/fields`,
     options
   );
 

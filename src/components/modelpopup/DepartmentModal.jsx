@@ -38,7 +38,7 @@ const DepartmentModal = ({ onSubmit, onEdit, editDepartment, mode }) => {
     isLoading: fetchLoading,
     isError: fetchError,
   } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/users/?role=manager`,
+    `${process.env.BASE_URL}/api/users/?role=manager`,
     options
   );
 

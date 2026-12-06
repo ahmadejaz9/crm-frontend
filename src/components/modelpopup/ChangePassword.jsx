@@ -95,7 +95,7 @@ const ChangePassword = ({ profileInfo, token, userId, dispatch }) => {
         },
       };
       const response = await axios.patch(
-        `${process.env.REACT_APP_BASE_URL}/api/users/${userId}`,
+        `${process.env.BASE_URL}/api/users/${userId}`,
         data,
         config
       );

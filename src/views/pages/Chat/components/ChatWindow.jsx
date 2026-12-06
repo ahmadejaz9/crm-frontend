@@ -10,7 +10,7 @@ import axios from 'axios';
 import EmojiPicker from 'emoji-picker-react';
 
 const { Text } = Typography;
-const BASE_URL = process.env.REACT_APP_BASE_URL;
+const BASE_URL = process.env.BASE_URL;
 
 const ChatWindow = ({ selectedChat, onChatUpdate }) => {
   const [messages, setMessages] = useState([]);

@@ -20,7 +20,7 @@ export const fetchUserDetails = createAsyncThunk(
 
       // Make the API request with the token
       const response = await axios.get(
-        `${process.env.REACT_APP_BASE_URL}/api/users/${userId}`,
+        `${process.env.BASE_URL}/api/users/${userId}`,
         config // Pass the config with headers
       );
  

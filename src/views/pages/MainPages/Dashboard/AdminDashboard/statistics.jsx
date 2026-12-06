@@ -38,7 +38,7 @@ const Statistics = ({ startDate, endDate }) => {
   };
 
   const { apiData, loading, error } = useFetch(
-    `${process.env.REACT_APP_BASE_URL}/api/attendance`,
+    `${process.env.BASE_URL}/api/attendance`,
     options
   );
 

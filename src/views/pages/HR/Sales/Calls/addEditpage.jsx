@@ -22,7 +22,7 @@ const AddEditPage = () => {
     sales: "",
   });
 
-  const base_url = `${process.env.REACT_APP_BASE_URL}`;
+  const base_url = `${process.env.BASE_URL}`;
   const [options, setOptions] = useState({
     type: [
       { label: "Transaction", value: "Transaction" },

@@ -35,7 +35,7 @@ const ResetPassword = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.REACT_APP_BASE_URL}/api/users/reset-password`,
+        `${process.env.BASE_URL}/api/users/reset-password`,
         {
           token,
           password,

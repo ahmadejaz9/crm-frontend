@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const base_url = `${process.env.REACT_APP_BASE_URL}/api`;
+const base_url = `${process.env.BASE_URL}/api`;
 
 // Thunks
 

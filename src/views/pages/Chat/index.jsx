@@ -10,7 +10,7 @@ import axios from 'axios';
 import './chat.scss';
 
 const { Option } = Select;
-const BASE_URL = process.env.REACT_APP_BASE_URL;
+const BASE_URL = process.env.BASE_URL;
 
 const Chat = () => {
   const dispatch = useDispatch();
