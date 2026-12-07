@@ -10,7 +10,7 @@ import axios from 'axios';
 import EmojiPicker from 'emoji-picker-react';
 
 const { Text } = Typography;
-const BASE_URL = process.env.BASE_URL;
+const REACT_APP_BASE_URL  = process.env.REACT_APP_BASE_URL ;
 
 const ChatWindow = ({ selectedChat, onChatUpdate }) => {
   const [messages, setMessages] = useState([]);
@@ -54,7 +54,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get(`${BASE_URL}/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews&${user.role === 'admin' ? '' : `department=${user?.department}`}`, {
+        const response = await axios.get(`${REACT_APP_BASE_URL }/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews&${user.role === 'admin' ? '' : `department=${user?.department}`}`, {
           headers: { Authorization: `Bearer ${userToken}` }
         });
         if (response.data?.status === 'success') {
@@ -86,7 +86,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
 
     try {
-      const response = await fetch(`${BASE_URL}/api/message/${selectedChat._id}?createdAt[gte]=${threeMonthsAgo}&sort=updatedAt`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/message/${selectedChat._id}?createdAt[gte]=${threeMonthsAgo}&sort=updatedAt`, {
         headers: {
           'Authorization': `Bearer ${userToken}`
         }
@@ -166,7 +166,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
       }
       formData.append('chatId', selectedChat._id);
 
-      const response = await axios.post(`${BASE_URL}/api/message`, formData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/message`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           'Authorization': `Bearer ${userToken}`,
@@ -229,7 +229,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
 
   const deleteMessage = async (messageId) => {
     try {
-      const response = await fetch(`${BASE_URL}/api/message/${messageId}`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/message/${messageId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${userToken}`
@@ -250,7 +250,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
 
   const handleReaction = async (messageId, emoji) => {
     try {
-      const response = await fetch(`${BASE_URL}/api/message/react`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/message/react`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -372,7 +372,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
   const handleRemoveMember = async (memberId) => {
     try {
       const response = await axios.put(
-        `${BASE_URL}/api/chat/groupremove`,
+        `${REACT_APP_BASE_URL }/api/chat/groupremove`,
         {
           chatId: selectedChat._id,
           userId: memberId
@@ -403,7 +403,7 @@ const ChatWindow = ({ selectedChat, onChatUpdate }) => {
 
     try {
       const response = await axios.post(
-        `${BASE_URL}/api/chat/addToGroup`,
+        `${REACT_APP_BASE_URL }/api/chat/addToGroup`,
         {
           chatId: selectedChat._id,
           users: [userId] // Send as array since backend expects an array

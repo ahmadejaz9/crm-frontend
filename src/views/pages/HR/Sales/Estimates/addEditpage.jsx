@@ -55,7 +55,7 @@ const AddEditPage = () => {
     billingTeamComments: "",
   });
 
-  const base_url = `${process.env.BASE_URL}`;
+  const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
   const role = useSelector((state) => state?.auth?.userRole);
   const [isBillingSame, setIsBillingSame] = useState(false);
   const [options, setOptions] = useState({});
@@ -89,7 +89,7 @@ const AddEditPage = () => {
     if (id) {
       const fetchData = async () => {
         try {
-          const response = await fetch(`${base_url}/api/sales/${id}`, fetchOptions);
+          const response = await fetch(`${REACT_APP_BASE_URL }/api/sales/${id}`, fetchOptions);
           let data = await response.json();
           data.data.createdAt = new Date(
             data?.data?.createdAt
@@ -130,7 +130,7 @@ const AddEditPage = () => {
     }
   };
 
-  const { apiData } = useFetch(`${base_url}/api/fields`, fetchOptions);
+  const { apiData } = useFetch(`${REACT_APP_BASE_URL }/api/fields`, fetchOptions);
 
   const inputData = [
     {
@@ -402,7 +402,7 @@ const AddEditPage = () => {
     }
   };
 
-  const { postData } = UsePostData(`${base_url}/api/sales`);
+  const { postData } = UsePostData(`${REACT_APP_BASE_URL }/api/sales`);
 
   const handleSubmit = async () => {
     if (loading) return;
@@ -503,7 +503,7 @@ const AddEditPage = () => {
 
     if (cardNumber) {
       try {
-        const response = await fetch(`${base_url}/api/sales?cardNo=${cardNumber}`, fetchOptions);
+        const response = await fetch(`${REACT_APP_BASE_URL }/api/sales?cardNo=${cardNumber}`, fetchOptions);
         const cardSales = await response.json();
         console.log("cardSales", cardSales);
         const filtered = cardSales?.data?.filter((sale) => {

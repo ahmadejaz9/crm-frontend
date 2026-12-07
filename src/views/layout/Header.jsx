@@ -45,7 +45,7 @@ const Header = (props) => {
 
   // Fetch attendance data
   const { apiData: attendanceData, isError: attendanceError } = useFetch(
-    userId ? `${process.env.BASE_URL}/api/attendance/${userId}` : null,
+    userId ? `${process.env.REACT_APP_BASE_URL }/api/attendance/${userId}` : null,
     options,
     userId
   );
@@ -53,7 +53,7 @@ const Header = (props) => {
 
   // Post hooks
   const { postData: postPunchOut } = UsePostData(
-    `${process.env.BASE_URL}/api/attendance/punch-out`
+    `${process.env.REACT_APP_BASE_URL }/api/attendance/punch-out`
   );
 
   // Memoized user display data

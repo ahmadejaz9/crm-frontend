@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Fetch all IP addresses
 export const fetchAllIPAddresses = createAsyncThunk(
@@ -9,7 +9,7 @@ export const fetchAllIPAddresses = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.get(`${base_url}/api/ip-addresses`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/ip-addresses`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -24,7 +24,7 @@ export const fetchActiveIPAddresses = createAsyncThunk(
   "ipAddress/fetchActive",
   async (_, thunkAPI) => {
     try {
-      const response = await axios.get(`${base_url}/api/active-ip-addresses`);
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/active-ip-addresses`);
       return response.data.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data?.message || error.message);
@@ -39,7 +39,7 @@ export const createIPAddress = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/ip-addresses`, ipData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/ip-addresses`, ipData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -56,7 +56,7 @@ export const updateIPAddress = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.put(`${base_url}/api/ip-addresses/${id}`, ipData, {
+      const response = await axios.put(`${REACT_APP_BASE_URL }/api/ip-addresses/${id}`, ipData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -73,7 +73,7 @@ export const deleteIPAddress = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/ip-addresses/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/ip-addresses/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id; // Return the ID for removal from state

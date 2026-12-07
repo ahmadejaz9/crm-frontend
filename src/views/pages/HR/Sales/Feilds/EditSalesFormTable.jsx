@@ -78,12 +78,12 @@ const SalesFormFields = () => {
   };
 
   const { apiData, loading } = useFetch(
-    `${process.env.BASE_URL}/api/fields`,
+    `${process.env.REACT_APP_BASE_URL }/api/fields`,
     options
   );
 
   const { postData, isLoading } = UsePostData(
-    `${process.env.BASE_URL}/api/fields`,
+    `${process.env.REACT_APP_BASE_URL }/api/fields`,
     options
   );
 

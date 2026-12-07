@@ -79,7 +79,7 @@ const Task = () => {
     isLoading: departmentsLoading,
     isError: departmentsError,
   } = useFetch(
-    `${process.env.BASE_URL}/api/departments`,
+    `${process.env.REACT_APP_BASE_URL }/api/departments`,
     options
   );
 
@@ -101,7 +101,7 @@ const Task = () => {
     apiData,
     isLoading: fetchLoading,
     isError: fetchError,
-  } = useFetch(`${process.env.BASE_URL}/api/users?department=${departmentId}`,
+  } = useFetch(`${process.env.REACT_APP_BASE_URL }/api/users?department=${departmentId}`,
     options
   );
 

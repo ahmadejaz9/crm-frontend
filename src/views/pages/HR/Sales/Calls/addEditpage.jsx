@@ -22,7 +22,7 @@ const AddEditPage = () => {
     sales: "",
   });
 
-  const base_url = `${process.env.BASE_URL}`;
+  const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
   const [options, setOptions] = useState({
     type: [
       { label: "Transaction", value: "Transaction" },
@@ -54,7 +54,7 @@ const AddEditPage = () => {
     if (id) {
       const fetchData = async () => {
         try {
-          const response = await fetch(`${base_url}/api/call/${id}`, {
+          const response = await fetch(`${REACT_APP_BASE_URL }/api/call/${id}`, {
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${userToken}`,
@@ -82,7 +82,7 @@ const AddEditPage = () => {
     }));
   };
 
-  const { apiData } = useFetch(`${base_url}/api/fields`, fetchOptions);
+  const { apiData } = useFetch(`${REACT_APP_BASE_URL }/api/fields`, fetchOptions);
 
   const inputData = [
     {

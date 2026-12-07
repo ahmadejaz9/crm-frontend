@@ -31,7 +31,7 @@ const IPChecker = ({ children }) => {
   const [userIP, setUserIP] = useState(null);
   const [isAllowed, setIsAllowed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const baseUrl = process.env.BASE_URL;
+  const baseUrl = process.env.REACT_APP_BASE_URL ;
 
   useEffect(() => {
     // IP address restriction temporarily disabled

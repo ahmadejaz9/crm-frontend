@@ -3,7 +3,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Fetch all assets
 export const fetchAllAssets = createAsyncThunk(
@@ -12,7 +12,7 @@ export const fetchAllAssets = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.get(`${base_url}/api/assets`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/assets`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response?.data?.data?.assets;
@@ -30,7 +30,7 @@ export const fetchAssetsByUserId = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.get(
-        `${base_url}/api/assets/user/${userId}`,
+        `${REACT_APP_BASE_URL }/api/assets/user/${userId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -49,7 +49,7 @@ export const createAsset = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/assets`, assetData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/assets`, assetData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data.asset;
@@ -67,7 +67,7 @@ export const updateAsset = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.patch(
-        `${base_url}/api/assets/${id}`,
+        `${REACT_APP_BASE_URL }/api/assets/${id}`,
         assetData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -87,7 +87,7 @@ export const deleteAsset = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/assets/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/assets/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;

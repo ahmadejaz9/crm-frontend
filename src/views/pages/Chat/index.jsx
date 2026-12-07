@@ -10,7 +10,7 @@ import axios from 'axios';
 import './chat.scss';
 
 const { Option } = Select;
-const BASE_URL = process.env.BASE_URL;
+const REACT_APP_BASE_URL  = process.env.REACT_APP_BASE_URL ;
 
 const Chat = () => {
   const dispatch = useDispatch();
@@ -46,8 +46,8 @@ const Chat = () => {
     try {
       setLoading(true);
       const endpoint = user?.role === 'admin'
-      ? `${BASE_URL}/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews` // Admin fetches all users
-      : `${BASE_URL}/api/users?department=${user?.department}&fields=_id lastName firstName employeeId -attendance -performanceReviews`; // Others fetch by department
+      ? `${REACT_APP_BASE_URL }/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews` // Admin fetches all users
+      : `${REACT_APP_BASE_URL }/api/users?department=${user?.department}&fields=_id lastName firstName employeeId -attendance -performanceReviews`; // Others fetch by department
 
     const response = await axios.get(endpoint, {
       headers: {
@@ -88,7 +88,7 @@ const Chat = () => {
       }
       
       // Build the query URL with filters
-      let url = `${BASE_URL}/api/chat?page=${pageNum}&limit=${limit}&isGroupChat=${chatType === 'direct' ? false : true}&sort=-updatedAt`;
+      let url = `${REACT_APP_BASE_URL }/api/chat?page=${pageNum}&limit=${limit}&isGroupChat=${chatType === 'direct' ? false : true}&sort=-updatedAt`;
       
       const response = await axios.get(url, {
         headers: {
@@ -160,7 +160,7 @@ const Chat = () => {
  
 
       // Create a new chat
-      const response = await axios.post(`${BASE_URL}/api/chat`, 
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/chat`, 
         { userId: selectedUser._id },
         {
           headers: {
@@ -206,7 +206,7 @@ const Chat = () => {
         allUsers.push(user?.id);
       }
 
-      const response = await axios.post(`${BASE_URL}/api/chat/group`,
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/chat/group`,
         {
           name: values.name,
           users: JSON.stringify(allUsers),
@@ -252,7 +252,7 @@ const Chat = () => {
         setSelectedChat(null);
       }
 
-      const response = await fetch(`${BASE_URL}/api/chat/${chatId}`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/chat/${chatId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${userToken}`

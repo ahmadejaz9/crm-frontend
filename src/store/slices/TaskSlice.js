@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Fetch all tasks
 export const fetchAllTasks = createAsyncThunk(
@@ -14,7 +14,7 @@ export const fetchAllTasks = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.get(
-        `${base_url}/api/tasks/?page=${page}&limit=${limit}&${objectToQueryParams(
+        `${REACT_APP_BASE_URL }/api/tasks/?page=${page}&limit=${limit}&${objectToQueryParams(
           filter
         )}`,
         {
@@ -42,7 +42,7 @@ export const fetchTasksById = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.get(`${base_url}/api/tasks/${taskId}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/tasks/${taskId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -59,7 +59,7 @@ export const createTask = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/tasks`, taskData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/tasks`, taskData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -78,7 +78,7 @@ export const updateTask = createAsyncThunk(
       const token = state.auth.userToken;
 
       const response = await axios.put(
-        `${base_url}/api/tasks/${data.id}`,
+        `${REACT_APP_BASE_URL }/api/tasks/${data.id}`,
         data.taskData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -98,7 +98,7 @@ export const deleteTask = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/tasks/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/tasks/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;

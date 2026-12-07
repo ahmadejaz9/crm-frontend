@@ -26,7 +26,7 @@ const UserReport = () => {
   };
 
   const { apiData } = useFetch(
-    `${process.env.BASE_URL}/api/fields`,
+    `${process.env.REACT_APP_BASE_URL }/api/fields`,
     options
   );
 

@@ -108,7 +108,7 @@ const PersonalInformationModelPopup = ({ userId, editModalName }) => {
     };
 
     const response = await axios.post(
-      `${process.env.BASE_URL}/api/users`,
+      `${process.env.REACT_APP_BASE_URL }/api/users`,
       formData,
       config
     );
@@ -239,7 +239,7 @@ const PersonalInformationModelPopup = ({ userId, editModalName }) => {
       };
 
       const response = await axios.patch(
-        `${process.env.BASE_URL}/api/users/${userId}`,
+        `${process.env.REACT_APP_BASE_URL }/api/users/${userId}`,
         data,
         config
       );

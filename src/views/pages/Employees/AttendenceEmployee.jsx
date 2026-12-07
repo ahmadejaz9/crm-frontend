@@ -53,14 +53,14 @@ const AttendanceEmployee = () => {
   };
 
   const { postData: postPunchIn } = UsePostData(
-    `${process.env.BASE_URL}/api/attendance/punch-in`
+    `${process.env.REACT_APP_BASE_URL }/api/attendance/punch-in`
   );
   const { postData: postPunchOut } = UsePostData(
-    `${process.env.BASE_URL}/api/attendance/punch-out`
+    `${process.env.REACT_APP_BASE_URL }/api/attendance/punch-out`
   );
 
   const { apiData } = useFetch(
-    `${process.env.BASE_URL}/api/attendance/${userId}?page=${currentPage}&limit=${pageSize}`,
+    `${process.env.REACT_APP_BASE_URL }/api/attendance/${userId}?page=${currentPage}&limit=${pageSize}`,
     options,
     loadData
   );

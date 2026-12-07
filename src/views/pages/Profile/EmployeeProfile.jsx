@@ -24,14 +24,14 @@ const EmployeeProfile = () => {
   };
 
   const { apiData: userDetail } = useFetch(
-    `${process.env.BASE_URL}/api/users/${id}`,
+    `${process.env.REACT_APP_BASE_URL }/api/users/${id}`,
     options
   );
   const [formData, setFormData] = useState(userDetail?.data?.user || {});
 
   const { apiData: designationList = {} } = useFetch(
     formData?.department?._id
-      ? `${process.env.BASE_URL}/api/designations/department/${formData?.department?._id}`
+      ? `${process.env.REACT_APP_BASE_URL }/api/designations/department/${formData?.department?._id}`
       : "",
     options,
     formData?.department
@@ -82,7 +82,7 @@ const EmployeeProfile = () => {
     const fetchLatestData = async () => {
       try {
         const response = await fetch(
-          `${process.env.BASE_URL}/api/users/${id}`,
+          `${process.env.REACT_APP_BASE_URL }/api/users/${id}`,
           {
             method: "GET",
             headers: {

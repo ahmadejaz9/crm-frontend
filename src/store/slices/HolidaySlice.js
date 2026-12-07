@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Async thunk to fetch holidays
 export const fetchHolidays = createAsyncThunk(
@@ -10,7 +10,7 @@ export const fetchHolidays = createAsyncThunk(
     try {
       const state = getState();
       const token = state.auth.userToken; // Get the auth token from the state
-      const response = await axios.get(`${base_url}/api/holidays`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/holidays`, {
         headers: { Authorization: `Bearer ${token}` }, // Add the token to the headers
       });
       
@@ -30,7 +30,7 @@ export const addHoliday = createAsyncThunk(
     try {
       const state = getState();
       const token = state.auth.userToken; 
-      const response = await axios.post(`${base_url}/api/holidays`, holidayData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/holidays`, holidayData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data.holiday;
@@ -49,7 +49,7 @@ export const updateHoliday = createAsyncThunk(
     try {
       const state = getState();
       const token = state.auth.userToken; // Get the auth token from the state
-      const response = await axios.patch(`${base_url}/api/holidays/${id}`, data, {
+      const response = await axios.patch(`${REACT_APP_BASE_URL }/api/holidays/${id}`, data, {
         headers: { Authorization: `Bearer ${token}` }, // Add the token to the headers
       });
 
@@ -69,7 +69,7 @@ export const removeHoliday = createAsyncThunk(
     try {
       const state = getState();
       const token = state.auth.userToken; // Get the auth token from the state
-      await axios.delete(`${base_url}/api/holidays/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/holidays/${id}`, {
         headers: { Authorization: `Bearer ${token}` }, // Add the token to the headers
       });
       return id;

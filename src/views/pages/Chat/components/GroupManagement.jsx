@@ -4,7 +4,7 @@ import { BsPersonCircle } from 'react-icons/bs';
 import { UserAddOutlined, UserDeleteOutlined, UsergroupAddOutlined } from '@ant-design/icons';
 import '../styles/GroupManagement.css';
 
-const BASE_URL = process.env.BASE_URL;
+const REACT_APP_BASE_URL  = process.env.REACT_APP_BASE_URL ;
 
 const GroupManagement = ({ chat, user, userToken, onChatUpdate }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -15,7 +15,7 @@ const GroupManagement = ({ chat, user, userToken, onChatUpdate }) => {
 
   const fetchAvailableUsers = async () => {
     try {
-      const response = await fetch(`${BASE_URL}/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/users?fields=_id lastName firstName employeeId -attendance -performanceReviews`, {
         headers: {
           'Authorization': `Bearer ${userToken}`
         }
@@ -64,7 +64,7 @@ const GroupManagement = ({ chat, user, userToken, onChatUpdate }) => {
           throw new Error('Invalid action');
       }
 
-      const response = await fetch(`${BASE_URL}/api/chat/${endpoint}`, {
+      const response = await fetch(`${REACT_APP_BASE_URL }/api/chat/${endpoint}`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${userToken}`,

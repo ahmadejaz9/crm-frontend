@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-toastify";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Fetch all leaves (Admin)
 
@@ -21,7 +21,7 @@ export const fetchAllLeaves = createAsyncThunk(
       }
 
       const response = await axios.get(
-        `${base_url}/api/leaves?${params.toString()}`,
+        `${REACT_APP_BASE_URL }/api/leaves?${params.toString()}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -44,7 +44,7 @@ export const fetchLeavesByUserId = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.get(
-        `${base_url}/api/leaves/user/${userId}`,
+        `${REACT_APP_BASE_URL }/api/leaves/user/${userId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -63,7 +63,7 @@ export const createLeave = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/leaves`, leaveData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/leaves`, leaveData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data.leave;
@@ -81,7 +81,7 @@ export const updateLeave = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.patch(
-        `${base_url}/api/leaves/${id}`,
+        `${REACT_APP_BASE_URL }/api/leaves/${id}`,
         leaveData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -102,7 +102,7 @@ export const approveLeave = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.patch(
-        `${base_url}/api/leaves/${id}/approve`,
+        `${REACT_APP_BASE_URL }/api/leaves/${id}/approve`,
         { approvedBy },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -123,7 +123,7 @@ export const rejectLeave = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.patch(
-        `${base_url}/api/leaves/${id}/reject`,
+        `${REACT_APP_BASE_URL }/api/leaves/${id}/reject`,
         { rejectedBy },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -143,7 +143,7 @@ export const deleteLeave = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/leaves/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/leaves/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;

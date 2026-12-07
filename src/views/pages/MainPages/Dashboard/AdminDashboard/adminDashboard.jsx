@@ -9,7 +9,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../../../../../store/slices/AuthSlice";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-// import { base_url } from "../../../../../base_urls";
+// import { REACT_APP_BASE_URL  } from "../../../../../REACT_APP_BASE_URL s";
 
 const AdminDashboard = () => {
   // const [users, setUsers] = useState([""]);
@@ -21,7 +21,7 @@ const AdminDashboard = () => {
   const navigate = useNavigate();
 
   // useEffect(() => {
-  //   axios.get(base_url + "/api/dash.json").then((res) => setUsers(res.data));
+  //   axios.get(REACT_APP_BASE_URL  + "/api/dash.json").then((res) => setUsers(res.data));
   // }, []);
 
   if (status === "disabled") {

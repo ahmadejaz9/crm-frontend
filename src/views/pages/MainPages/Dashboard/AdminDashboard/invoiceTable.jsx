@@ -2,7 +2,7 @@ import { Table } from "antd";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { base_url } from "../../../../../base_urls";
+import { REACT_APP_BASE_URL  } from "../../../../../REACT_APP_BASE_URL s";
 
 const InvoiceTable = () => {
   const [values, setValues] = useState([]);

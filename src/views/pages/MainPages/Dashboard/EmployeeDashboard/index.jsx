@@ -178,7 +178,7 @@ const EmployeeDashboard = () => {
   };
 
   const { apiData } = useFetch(
-    `${process.env.BASE_URL}/api/attendance/${AttendanceId}`,
+    `${process.env.REACT_APP_BASE_URL }/api/attendance/${AttendanceId}`,
     options
   );
 

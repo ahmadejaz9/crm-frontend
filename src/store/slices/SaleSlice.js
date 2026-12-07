@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 
 // Fetch all sales
 export const fetchAllSales = createAsyncThunk(
@@ -14,7 +14,7 @@ export const fetchAllSales = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.get(
-        `${base_url}/api/sales/?page=${page}&limit=${limit}&${objectToQueryParams(
+        `${REACT_APP_BASE_URL }/api/sales/?page=${page}&limit=${limit}&${objectToQueryParams(
           filter
         )}`,
         {
@@ -39,7 +39,7 @@ export const fetchSalesByUserId = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.get(`${base_url}/api/sales/user/${userId}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/sales/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -56,7 +56,7 @@ export const createSale = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/sales`, saleData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/sales`, saleData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -75,7 +75,7 @@ export const updateSale = createAsyncThunk(
       const token = state.auth.userToken;
 
       const response = await axios.patch(
-        `${base_url}/api/sales/${data.get("_id")}`,
+        `${REACT_APP_BASE_URL }/api/sales/${data.get("_id")}`,
         data,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -97,7 +97,7 @@ export const updateMultipleSales = createAsyncThunk(
       const token = state.auth.userToken;
 
       const response = await axios.patch(
-        `${base_url}/api/sales`,
+        `${REACT_APP_BASE_URL }/api/sales`,
         {ids, field, value},
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -117,7 +117,7 @@ export const deleteSale = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/sales/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/sales/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;

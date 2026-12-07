@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const base_url = `${process.env.BASE_URL}`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }`;
 function objectToQueryParams(obj) {
   return Object.keys(obj)
     .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(obj[key]))
@@ -16,7 +16,7 @@ export const fetchAllCalls = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.get(
-        `${base_url}/api/call/?page=${page}&limit=${limit}&${objectToQueryParams(
+        `${REACT_APP_BASE_URL }/api/call/?page=${page}&limit=${limit}&${objectToQueryParams(
           filter
         )}`,
         {
@@ -40,7 +40,7 @@ export const fetchCallsByUserId = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.get(`${base_url}/api/call/user/${userId}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/call/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data.data;
@@ -57,7 +57,7 @@ export const createCall = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      const response = await axios.post(`${base_url}/api/call`, callData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/api/call`, callData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data;
@@ -75,7 +75,7 @@ export const updateCall = createAsyncThunk(
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
       const response = await axios.patch(
-        `${base_url}/api/call/${id}`,
+        `${REACT_APP_BASE_URL }/api/call/${id}`,
         callData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -95,7 +95,7 @@ export const deleteCall = createAsyncThunk(
     try {
       const state = thunkAPI.getState();
       const token = state.auth.userToken;
-      await axios.delete(`${base_url}/api/call/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/api/call/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;
@@ -119,7 +119,7 @@ export const fetchDailyReport = createAsyncThunk(
         )
       );
 
-      const response = await axios.get(`${base_url}/api/daily-report?${query}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/api/daily-report?${query}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -139,7 +139,7 @@ export const fetchUserReport = createAsyncThunk(
       const token = state.auth.userToken;
 
       const response = await axios.get(
-        `${base_url}/api/user-report?user=${user}&date=${date}`,
+        `${REACT_APP_BASE_URL }/api/user-report?user=${user}&date=${date}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }

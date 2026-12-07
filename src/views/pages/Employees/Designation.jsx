@@ -36,7 +36,7 @@ const Designation = () => {
     },
   };
   const { apiData, isError, isLoading } = useFetch(
-    `${process.env.BASE_URL}/api/designations`,
+    `${process.env.REACT_APP_BASE_URL }/api/designations`,
     options,
     refreshData
   );
@@ -124,7 +124,7 @@ const Designation = () => {
   ];
 
   const { postData } = UsePostData(
-    `${process.env.BASE_URL}/api/designations`
+    `${process.env.REACT_APP_BASE_URL }/api/designations`
   );
 
   const handleAddDesignation = async (designationData) => {

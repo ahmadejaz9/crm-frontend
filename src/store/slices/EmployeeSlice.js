@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const apiUrl = `${process.env.BASE_URL}/api`; // Adjust the base URL as needed
+const apiUrl = `${process.env.REACT_APP_BASE_URL }/api`; // Adjust the base URL as needed
 
 /* Fetch employees based on pagination */
 export const fetchEmployees = createAsyncThunk(

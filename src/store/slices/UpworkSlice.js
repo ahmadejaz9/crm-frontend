@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { objectToQueryParams } from "../utils";
 
-const base_url = `${process.env.BASE_URL}/api`;
+const REACT_APP_BASE_URL  = `${process.env.REACT_APP_BASE_URL }/api`;
 
 // Thunks
 
@@ -13,7 +13,7 @@ export const fetchAllBids = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/bids`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/bids`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.bids || [];
@@ -32,7 +32,7 @@ export const createBid = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.post(`${base_url}/bids`, bidData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/bids`, bidData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.bid;
@@ -51,7 +51,7 @@ export const updateBid = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.patch(`${base_url}/bids/${id}`, bidData, {
+      const response = await axios.patch(`${REACT_APP_BASE_URL }/bids/${id}`, bidData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.bid;
@@ -70,7 +70,7 @@ export const deleteBid = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      await axios.delete(`${base_url}/bids/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/bids/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;
@@ -90,7 +90,7 @@ export const fetchBidderStatistics = createAsyncThunk(
       const { auth } = getState();
       const params = {...filter }
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/bidder-statistics?${objectToQueryParams(params)}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/bidder-statistics?${objectToQueryParams(params)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data || [];
@@ -110,7 +110,7 @@ export const fetchAgentStatistics = createAsyncThunk(
       const { auth } = getState();
       const params = {...filter }
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/agent-statistics?${objectToQueryParams(params)}`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/agent-statistics?${objectToQueryParams(params)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data || [];
@@ -129,7 +129,7 @@ export const fetchAllProjects = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/projects`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/projects`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.projects || [];
@@ -147,7 +147,7 @@ export const fetchAllAgents = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/users/upwork?upworkRole=agent`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/users/upwork?upworkRole=agent`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.users || [];
@@ -167,7 +167,7 @@ export const updateTracking = createAsyncThunk(
       const { auth } = getState();
       const token = auth.userToken;
       const response = await axios.patch(
-        `${base_url}/tracking/${id}`,
+        `${REACT_APP_BASE_URL }/tracking/${id}`,
         trackingData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -189,7 +189,7 @@ export const deleteTracking = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      await axios.delete(`${base_url}/tracking/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/tracking/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;
@@ -208,7 +208,7 @@ export const createProject = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.post(`${base_url}/projects`, projectData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/projects`, projectData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data?.project;
@@ -228,7 +228,7 @@ export const updateProject = createAsyncThunk(
       const { auth } = getState();
       const token = auth.userToken;
       const response = await axios.patch(
-        `${base_url}/projects/${id}`,
+        `${REACT_APP_BASE_URL }/projects/${id}`,
         projectData,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -250,7 +250,7 @@ export const deleteProject = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      await axios.delete(`${base_url}/projects/${id}`, {
+      await axios.delete(`${REACT_APP_BASE_URL }/projects/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return id;
@@ -268,7 +268,7 @@ export const fetchAllTrackings = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.get(`${base_url}/tracking`, {
+      const response = await axios.get(`${REACT_APP_BASE_URL }/tracking`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data || [];
@@ -287,7 +287,7 @@ export const createTracking = createAsyncThunk(
     try {
       const { auth } = getState();
       const token = auth.userToken;
-      const response = await axios.post(`${base_url}/tracking`, trackingData, {
+      const response = await axios.post(`${REACT_APP_BASE_URL }/tracking`, trackingData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data?.data;
@@ -303,7 +303,7 @@ export const updateUser = createAsyncThunk("upwork/updateUser", async ({ id, upd
   try {
     const { auth } = getState();
     const token = auth.userToken;
-    const response = await axios.patch(`${base_url}/users/${id}`, updates, {
+    const response = await axios.patch(`${REACT_APP_BASE_URL }/users/${id}`, updates, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data?.data;
@@ -316,7 +316,7 @@ export const fetchUsersByDepartment = createAsyncThunk("upwork/fetchUsersByDepar
   try {
     const { auth } = getState();
     const token = auth.userToken;
-    const response = await axios.get(`${base_url}/users/upwork?department=${departmentId}&limit=100&status=active`, {
+    const response = await axios.get(`${REACT_APP_BASE_URL }/users/upwork?department=${departmentId}&limit=100&status=active`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data?.data?.users || [];
@@ -329,7 +329,7 @@ export const approveTracking = createAsyncThunk("upwork/approveTracking", async 
   try {
     const { auth } = getState();
     const token = auth.userToken;
-    const response = await axios.post(`${base_url}/tracking/${id}/approve`, { approverId }, {
+    const response = await axios.post(`${REACT_APP_BASE_URL }/tracking/${id}/approve`, { approverId }, {
       headers: { Authorization: `Bearer ${token}` },
     });
     return response.data?.data;
