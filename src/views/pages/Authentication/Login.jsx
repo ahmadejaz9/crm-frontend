@@ -13,7 +13,7 @@ const Login = () => {
   const [user, setUser] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const { isLoading, postData } = UsePostData(
-    `${process.env.REACT_APP_REACT_APP_BASE_URL }/auth/login`
+    `${process.env.REACT_APP_BASE_URL }/auth/login`
   );
   const navigate = useNavigate();
   const isLoggedIn = useSelector((state) => state?.auth?.isLoggedIn);
